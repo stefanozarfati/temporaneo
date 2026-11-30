@@ -53,6 +53,11 @@ try:
     d = json.load(sys.stdin)
 except Exception:
     sys.exit(1)
+# L'API puo' rispondere con un oggetto o con una lista che lo contiene.
+if isinstance(d, list):
+    d = d[0] if d and isinstance(d[0], dict) else {}
+if not isinstance(d, dict):
+    sys.exit(1)
 if "error" in d:
     sys.stderr.write("  motivo: %s\n" % d["error"].get("message", "")[:160])
     sys.exit(1)
